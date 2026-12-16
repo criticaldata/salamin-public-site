@@ -204,6 +204,9 @@ figcaption { margin-block-start: .55rem; }
 
 .site-footer { border-top: 1px solid var(--line); }
 .site-footer p { color: var(--muted); font-size: .875rem; }
+.footer-identity { display: flex; align-items: center; gap: 1.25rem; }
+.affiliation-logo { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline-start: 1.25rem; border-inline-start: 1px solid var(--line); }
+.affiliation-logo img { display: block; width: auto; height: 1.6875rem; }
 
 @media (max-width: 54rem) {
   .hero, .split { grid-template-columns: minmax(0, 1fr); }
