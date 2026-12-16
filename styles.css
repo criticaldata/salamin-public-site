@@ -204,9 +204,19 @@ figcaption { margin-block-start: .55rem; }
 
 .site-footer { border-top: 1px solid var(--line); }
 .site-footer p { color: var(--muted); font-size: .875rem; }
-.footer-identity { display: flex; align-items: center; gap: 1.25rem; }
-.affiliation-logo { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline-start: 1.25rem; border-inline-start: 1px solid var(--line); }
-.affiliation-logo img { display: block; width: auto; height: 1.6875rem; }
+.footer-content { flex-wrap: wrap; }
+.footer-identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.25rem; }
+.footer-contact { color: var(--muted); font-size: .875rem; font-style: normal; }
+.footer-contact a, .footer-links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 0; padding: 0; list-style: none; font-size: .875rem; }
+
+/* MIT logo: top right of the page. Clear space of one bar width
+   (2/9 of the logo's height) is kept free on all sides. */
+.header-content { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand nav logo"; }
+.header-content .brand { grid-area: brand; }
+.header-content .nav { grid-area: nav; justify-content: flex-end; }
+.mit-logo { --mit-logo-height: 1.6875rem; grid-area: logo; display: block; padding: calc(var(--mit-logo-height) * 2 / 9); }
+.mit-logo img { display: block; width: auto; height: var(--mit-logo-height); }
 
 @media (max-width: 54rem) {
   .hero, .split { grid-template-columns: minmax(0, 1fr); }
@@ -217,14 +227,15 @@ figcaption { margin-block-start: .55rem; }
 
 @media (max-width: 38rem) {
   .container { width: calc(100% - 2rem); }
-  .header-content { flex-direction: column; align-items: flex-start; padding-block-start: .75rem; }
+  .header-content { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand logo" "nav nav"; padding-block-start: .75rem; }
+  .header-content .nav { justify-content: flex-start; }
   .nav { column-gap: 1rem; }
   .hero h1 { font-size: clamp(2.9rem, 11vw, 3.8rem); }
   .figure-table th, .figure-table td { padding-inline: .7rem; }
   .stage-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .enhanced .stage-panel { min-height: 0; }
   .field-list > div { grid-template-columns: minmax(0, 1fr); }
-  .footer-content { flex-wrap: wrap; padding-block: .5rem; }
+  .footer-content { flex-direction: column; align-items: flex-start; padding-block: 1rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
